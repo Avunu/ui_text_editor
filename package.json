@@ -27,24 +27,24 @@
 		"@iconify-json/lucide": "^1",
 		"frappe-ui": "^1.2",
 		"vue": "^3",
-		"vue-router": "^5.5.1"
+		"vue-router": "^5.5.3"
 	},
 	"devDependencies": {
-		"@tiptap/core": "^3.35.0",
-		"@tiptap/extension-code-block": "^3.35.0",
-		"@tiptap/extension-list": "^3.35.0",
-		"@tiptap/extension-underline": "^3.35.0",
+		"@tiptap/core": "^3.35.1",
+		"@tiptap/extension-code-block": "^3.35.1",
+		"@tiptap/extension-list": "^3.35.1",
+		"@tiptap/extension-underline": "^3.35.1",
 		"@types/node": "^26.6.6",
 		"@vitejs/plugin-vue": "^6.0.11",
 		"frappe-types": "^16.7.1",
 		"oxfmt": "^0.79.0",
 		"oxlint": "^1.94.0",
-		"postcss": "^8.5.33",
+		"postcss": "^8.5.34",
 		"postcss-prefix-selector": "^2.2.1",
 		"tailwindcss": "^3.4.17",
 		"typescript": "^7.0.2",
 		"typescript5": "npm:typescript@^5.9.3",
-		"vite": "^8.3.8",
+		"vite": "^8.4.0",
 		"vue-tsc": "^3.3.14"
 	},
 	"resolutions": {
