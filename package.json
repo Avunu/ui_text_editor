@@ -27,7 +27,7 @@
 		"@iconify-json/lucide": "^1",
 		"frappe-ui": "^1.2",
 		"vue": "^3",
-		"vue-router": "^5.5.3"
+		"vue-router": "^5.6.0"
 	},
 	"devDependencies": {
 		"@tiptap/core": "^3.35.1",
