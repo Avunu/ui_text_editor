@@ -189,9 +189,9 @@
     "@floating-ui/utils" "^0.2.12"
 
 "@iconify-json/lucide@^1":
-  version "1.2.162"
-  resolved "https://registry.yarnpkg.com/@iconify-json/lucide/-/lucide-1.2.162.tgz#4dd4c7607691c1860f633d36aebc888527c14ace"
-  integrity sha512-j3aI5VOvgf/qzKHDG8/UVnQSl9Id6FhZ/PoN8DpYAiRQwUM7r3z69lJCpniRivsz1LAoWYJVI5OIBmw9GmHNrQ==
+  version "1.2.163"
+  resolved "https://registry.yarnpkg.com/@iconify-json/lucide/-/lucide-1.2.163.tgz#665761a0e5b9af18f72c62034fe2b5bdc5a8b57c"
+  integrity sha512-IWq7TAZTCWF5W7h4ijLCJVAiZhGyYovQoRLjIwmUYPbrwb1NLtf0N938YkVLeqvm/+EgNEj/z0RBGrMzA+ZvCw==
   dependencies:
     "@iconify/types" "*"
 
