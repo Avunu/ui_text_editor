@@ -17,7 +17,7 @@ jobs:
       pull-requests: write
       actions: write
       issues: write
-    uses: Avunu/frappe-nix/.github/workflows/app-nightly.yml@962b32340ae5db3a1d563607edf3a5131f207a3d # v2.10.2
+    uses: Avunu/frappe-nix/.github/workflows/app-nightly.yml@77e4af4e500962cdec516ace46a392f71fbd960f # v2.10.3
     with:
       app: ui_text_editor
       integration-branch: develop
