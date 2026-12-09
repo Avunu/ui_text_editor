@@ -45,7 +45,7 @@
 		"typescript": "^7.0.2",
 		"typescript5": "npm:typescript@^5.9.3",
 		"vite": "^8.4.1",
-		"vue-tsc": "^3.3.14"
+		"vue-tsc": "^3.4.0"
 	},
 	"resolutions": {
 		"postcss-selector-parser": "^6.1.5",
