@@ -45,7 +45,7 @@ The editor reads the values Quill saved and saves new ones the way Quill did, so
 
 - A bench with Frappe v16. The app declares `frappe >=16.0.0,<17.0.0`.
 - No other app. The app has no doctypes of its own and needs neither ERPNext nor any other app, so you can install it at any point.
-- Node and yarn on the machine that builds the app. `bench build` runs the app's `yarn build`, which builds the editor bundle with Vite.
+- Node and pnpm; corepack enable installs the pnpm version named in package.json, on the machine that builds the app. `bench build` runs the app's `pnpm run build`, which builds the editor bundle with Vite.
 
 > [!NOTE]
 > Where a page describes Frappe's own behaviour (uploads, file limits, the comment box), it was checked against Frappe 16.52 and frappe-ui 1.0.2.

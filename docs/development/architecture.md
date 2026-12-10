@@ -95,7 +95,7 @@ Uploads settle one per task. frappe-ui's content watcher can run in the middle o
 
 ## The scoped stylesheet
 
-The bundle loads on every desk page, but frappe-ui expects to own the page: it brings Tailwind's reset, its design tokens on `:root`, and generic class names such as `.flex` and `.border` that the desk's Bootstrap also defines. The build rewrites every rule so it only matches inside `.frappe-editor-root` (`build/scope.ts`): `:root`, `html` and `body` become the scope itself, a leading `[data-theme]` stays outside it so the dark theme still follows the desk, and everything else is prefixed. `yarn check:scope` fails the build if a rule gets through. A new frappe-ui release that adds a rule shape the scoper does not know is the usual cause.
+The bundle loads on every desk page, but frappe-ui expects to own the page: it brings Tailwind's reset, its design tokens on `:root`, and generic class names such as `.flex` and `.border` that the desk's Bootstrap also defines. The build rewrites every rule so it only matches inside `.frappe-editor-root` (`build/scope.ts`): `:root`, `html` and `body` become the scope itself, a leading `[data-theme]` stays outside it so the dark theme still follows the desk, and everything else is prefixed. `pnpm run check:scope` fails the build if a rule gets through. A new frappe-ui release that adds a rule shape the scoper does not know is the usual cause.
 
 The Tailwind `content` list in `tailwind.config.js` names only the frappe-ui sources the editor renders, so the stylesheet does not carry the whole library. A class missing from that list shows up as an unstyled control.
 
@@ -110,6 +110,6 @@ One consequence of the scope: frappe-ui's colour palette (`--prose-color-*` and 
 
 ## The build
 
-`vite.config.ts` builds one IIFE, `ui_text_editor.bundle.<hash>.js`, and its stylesheet into `ui_text_editor/public/dist/`. `scripts/vite-register.mjs`, managed by frappe-nix, maps those files to the `ui_text_editor.bundle.js` and `ui_text_editor.bundle.css` keys that `hooks.py` names, in the bench's `sites/assets/assets.json`. `yarn dev` builds under the fixed name `development` instead of a hash, so the registered file stays the same across rebuilds.
+`vite.config.ts` builds one IIFE, `ui_text_editor.bundle.<hash>.js`, and its stylesheet into `ui_text_editor/public/dist/`. `scripts/vite-register.mjs`, managed by frappe-nix, maps those files to the `ui_text_editor.bundle.js` and `ui_text_editor.bundle.css` keys that `hooks.py` names, in the bench's `sites/assets/assets.json`. `pnpm run dev` builds under the fixed name `development` instead of a hash, so the registered file stays the same across rebuilds.
 
 The app's `typescript` is the native TypeScript 7 build, which has no JavaScript API. Vue's single-file-component compiler and `vue-tsc` need one, so `typescript5` is an alias of TypeScript 5: `vite.config.ts` registers it with the compiler, and `scripts/vue-tsc.cjs` runs `vue-tsc` against it.

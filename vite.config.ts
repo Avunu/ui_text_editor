@@ -59,7 +59,7 @@ const editorPopups = (): Plugin => ({
 });
 
 export default defineConfig(({ mode }) => {
-	// `yarn dev` rebuilds on every change. A fresh hash each time would leave
+	// `pnpm run dev` rebuilds on every change. A fresh hash each time would leave
 	// assets.json pointing at the first build, so development builds keep one
 	// name, read as the hash: `ui_text_editor.bundle.development.js`. vite-register
 	// only maps a hash of six or more characters, so `dev` would not register.

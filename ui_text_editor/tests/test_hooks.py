@@ -46,10 +46,10 @@ class TestHooks(IntegrationTestCase):
 
 
 class TestBuiltAssets(IntegrationTestCase):
-	"""Only where the bundle was built and registered (`yarn build`, `bench build`).
+	"""Only where the bundle was built and registered (`pnpm run build`, `bench build`).
 
 	CI's test job does not build. CI's typecheck job builds the bundle alone
-	(`yarn build:bundle`), with no bench to register it in, and so does a local
+	(`pnpm run build:bundle`), with no bench to register it in, and so does a local
 	`frappe-nix gate typecheck`, so both skip: the first has no `dist/`, the
 	second no `assets.json` entry for this app. The nightly integration job runs
 	`bench build` and then this module with `UI_TEXT_EDITOR_REQUIRE_BUNDLE=1`
@@ -69,7 +69,7 @@ class TestBuiltAssets(IntegrationTestCase):
 			message = f"sites/assets/assets.json does not register {', '.join(missing)}"
 			if required:
 				self.fail(f"UI_TEXT_EDITOR_REQUIRE_BUNDLE=1 but {message}")
-			self.skipTest(f"{message} (built with `yarn build:bundle`, not `yarn build`)")
+			self.skipTest(f"{message} (built with `pnpm run build:bundle`, not `pnpm run build`)")
 
 	def test_each_bundle_resolves_to_a_hashed_file(self):
 		for bundle in BUNDLES.values():
