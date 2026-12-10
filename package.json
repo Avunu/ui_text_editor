@@ -30,22 +30,22 @@
 		"vue-router": "^5.6.1"
 	},
 	"devDependencies": {
-		"@tiptap/core": "^3.35.1",
-		"@tiptap/extension-code-block": "^3.35.1",
-		"@tiptap/extension-list": "^3.35.1",
-		"@tiptap/extension-underline": "^3.35.1",
+		"@tiptap/core": "^3.35.2",
+		"@tiptap/extension-code-block": "^3.35.2",
+		"@tiptap/extension-list": "^3.35.2",
+		"@tiptap/extension-underline": "^3.35.2",
 		"@types/node": "^26.6.11",
 		"@vitejs/plugin-vue": "^6.1.1",
 		"frappe-types": "^16.8.0",
-		"oxfmt": "^0.81.0",
-		"oxlint": "^1.96.0",
+		"oxfmt": "^0.82.0",
+		"oxlint": "^1.97.0",
 		"postcss": "^8.5.34",
 		"postcss-prefix-selector": "^2.2.1",
 		"tailwindcss": "^3.4.17",
 		"typescript": "^7.0.2",
 		"typescript5": "npm:typescript@^5.9.3",
 		"vite": "^8.4.1",
-		"vue-tsc": "^3.4.0"
+		"vue-tsc": "^3.4.1"
 	},
 	"resolutions": {
 		"postcss-selector-parser": "^6.1.5",
