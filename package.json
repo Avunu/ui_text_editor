@@ -51,7 +51,12 @@
 	"engines": {
 		"node": ">=24"
 	},
-	"packageManager": "pnpm@10.34.9",
+	"devEngines": {
+		"packageManager": {
+			"name": "pnpm",
+			"version": "10.34.9"
+		}
+	},
 	"pnpm": {
 		"overrides": {
 			"postcss-selector-parser": "^6.1.5",
