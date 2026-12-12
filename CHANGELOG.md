@@ -1,5 +1,19 @@
 # Changelog
 
+## [16.1.1](https://github.com/Avunu/ui_text_editor/compare/v16.1.0...v16.1.1) (2026-12-12)
+
+
+### Bug Fixes
+
+* **deps:** bump @iconify-json/lucide ([10377d8](https://github.com/Avunu/ui_text_editor/commit/10377d83bad3ae2617e5a764573e6a0d9f197c9a))
+* **deps:** bump @iconify-json/lucide ([e8fa8af](https://github.com/Avunu/ui_text_editor/commit/e8fa8afbebba48328944a95a748cc31952415367))
+* **deps:** bump @iconify-json/lucide from 1.2.162 to 1.2.163 in the production group ([#195](https://github.com/Avunu/ui_text_editor/issues/195)) ([e8fa8af](https://github.com/Avunu/ui_text_editor/commit/e8fa8afbebba48328944a95a748cc31952415367))
+* **deps:** bump @iconify-json/lucide from 1.2.164 to 1.2.165 in the production group ([#205](https://github.com/Avunu/ui_text_editor/issues/205)) ([10377d8](https://github.com/Avunu/ui_text_editor/commit/10377d83bad3ae2617e5a764573e6a0d9f197c9a))
+* **deps:** bump the production group with 2 updates ([#189](https://github.com/Avunu/ui_text_editor/issues/189)) ([63a8b4d](https://github.com/Avunu/ui_text_editor/commit/63a8b4d581c4c1c08073882278433f7e4a1a1330))
+* **deps:** bump the production group with 2 updates ([#193](https://github.com/Avunu/ui_text_editor/issues/193)) ([f70c31c](https://github.com/Avunu/ui_text_editor/commit/f70c31cb24b5d976b7c53e9a8a54c6cf62331316))
+* **deps:** bump the production group with 4 updates ([#199](https://github.com/Avunu/ui_text_editor/issues/199)) ([b2508b2](https://github.com/Avunu/ui_text_editor/commit/b2508b21b7d70500cd08f66be196af5bd9490589))
+* **deps:** resolve Dependabot alerts that the locks can move ([#177](https://github.com/Avunu/ui_text_editor/issues/177)) ([075339d](https://github.com/Avunu/ui_text_editor/commit/075339df0380aa014b390a9a8503640bef71a765))
+
 ## [16.1.0](https://github.com/Avunu/ui_text_editor/compare/v16.0.0...v16.1.0) (2026-11-07)
 
 
