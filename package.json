@@ -15,13 +15,13 @@
 		"lint:fix": "oxlint --fix",
 		"format": "oxfmt",
 		"format:check": "oxfmt --check",
-		"upgrade": "npx npm-check-updates -u && yarn install",
+		"upgrade": "npx npm-check-updates -u && pnpm install",
 		"check:scope": "node build/check-scope.mjs",
 		"test": "node --test --test-timeout=30000 \"build/**/*.test.ts\" \"src/**/*.test.ts\"",
 		"lint:py": "uv run --frozen --project tools ruff check . && uv run --frozen --project tools ruff format --check .",
 		"typecheck:py": "uv run --frozen --project tools ty check --python \"${FRAPPE_BENCH_ROOT:-.frappe-nix/bench}/env\"",
-		"check": "yarn -s format:check && yarn -s lint && yarn -s typecheck",
-		"ci:typecheck": "yarn -s test && yarn -s build:bundle && yarn -s check:scope"
+		"check": "pnpm run -s format:check && pnpm run -s lint && pnpm run -s typecheck",
+		"ci:typecheck": "pnpm run -s test && pnpm run -s build:bundle && pnpm run -s check:scope"
 	},
 	"dependencies": {
 		"@iconify-json/lucide": "^1",
@@ -34,6 +34,7 @@
 		"@tiptap/extension-code-block": "^3.35.2",
 		"@tiptap/extension-list": "^3.35.2",
 		"@tiptap/extension-underline": "^3.35.2",
+		"@tiptap/pm": "~3.31.4",
 		"@types/node": "^26.6.11",
 		"@vitejs/plugin-vue": "^6.1.1",
 		"frappe-types": "^16.8.0",
@@ -47,19 +48,26 @@
 		"vite": "^8.4.2",
 		"vue-tsc": "^3.4.1"
 	},
-	"resolutions": {
-		"postcss-selector-parser": "^6.1.5",
-		"prosemirror-keymap": "^1.2.3",
-		"prosemirror-model": "^1.25.12",
-		"prosemirror-state": "^1.4.4",
-		"prosemirror-transform": "^1.12.0",
-		"prosemirror-view": "^1.42.2",
-		"ws": "^8.21.0"
-	},
 	"engines": {
 		"node": ">=24"
 	},
-	"packageManager": "yarn@1.22.22",
+	"devEngines": {
+		"packageManager": {
+			"name": "pnpm",
+			"version": "10.34.9"
+		}
+	},
+	"pnpm": {
+		"overrides": {
+			"postcss-selector-parser": "^6.1.5",
+			"prosemirror-keymap": "^1.2.3",
+			"prosemirror-model": "^1.25.12",
+			"prosemirror-state": "^1.4.4",
+			"prosemirror-transform": "^1.12.0",
+			"prosemirror-view": "^1.42.2",
+			"ws": "^8.21.0"
+		}
+	},
 	"frappe": {
 		"major": "16",
 		"branch": "version-16"

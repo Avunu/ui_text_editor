@@ -8,7 +8,7 @@
  *
  * The bundle loads on every desk page, so one unscoped selector -- a new
  * frappe-ui rule the scoper did not understand -- restyles the whole desk.
- * Run after `yarn build:bundle`.
+ * Run after `pnpm run build:bundle`.
  */
 
 import * as fs from "node:fs";
@@ -28,7 +28,7 @@ const CSS_DIR = path.resolve(
 
 const files = fs.existsSync(CSS_DIR) ? fs.readdirSync(CSS_DIR).filter((f) => f.endsWith(".css")) : [];
 if (!files.length) {
-	console.error(`No stylesheet in ${CSS_DIR} -- run \`yarn build:bundle\` first.`);
+	console.error(`No stylesheet in ${CSS_DIR} -- run \`pnpm run build:bundle\` first.`);
 	process.exit(1);
 }
 

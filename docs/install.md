@@ -11,7 +11,7 @@ Rich Text Editor for Desk installs like any Frappe app. The one thing specific t
 ## Before you start
 
 - A bench with Frappe v16 and the site you want the editor on.
-- Node and yarn on the bench machine. The app is built with Node 24 in CI.
+- Node and pnpm; corepack enable installs the pnpm version named in package.json, on the bench machine. The app is built with Node 24 in CI.
 - A System Manager login on the site, to check the result.
 
 ## Install
@@ -30,7 +30,7 @@ bench get-app https://github.com/Avunu/ui_text_editor --branch develop
 bench --site <SITE_NAME> install-app ui_text_editor
 ```
 
-`bench get-app` builds the app's assets. Frappe's build runs each app's `build` script from its `package.json`, and runs `yarn install --frozen-lockfile` first when the app has no `node_modules`. For this app that script builds the editor bundle into `ui_text_editor/public/dist/` and registers it in the bench's `sites/assets/assets.json`. The bundle is not in the repository, so if you install from a checkout that was not built, build it before you reload the desk:
+`bench get-app` builds the app's assets. Frappe's build runs each app's `build` script from its `package.json`, and runs `pnpm install --frozen-lockfile` first when the app has no `node_modules`. For this app that script builds the editor bundle into `ui_text_editor/public/dist/` and registers it in the bench's `sites/assets/assets.json`. The bundle is not in the repository, so if you install from a checkout that was not built, build it before you reload the desk:
 
 ```bash
 bench build --app ui_text_editor
