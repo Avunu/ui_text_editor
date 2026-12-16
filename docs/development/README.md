@@ -10,29 +10,29 @@ This page is for people changing the app. [How it works](architecture.md) explai
 
 ## Set up
 
-The repository is a [frappe-nix](https://docs.avunu.net/frappe-nix/docs/) app. `nix develop --no-pure-eval` (or `direnv allow`, which loads the same shell) gives you Node 24 or newer, yarn, the Python tools, the git hooks and a dev bench under `.frappe-nix/bench` with this app installed.
+The repository is a [frappe-nix](https://docs.avunu.net/frappe-nix/docs/) app. `nix develop --no-pure-eval` (or `direnv allow`, which loads the same shell) gives you Node 24 or newer, pnpm, the Python tools, the git hooks and a dev bench under `.frappe-nix/bench` with this app installed.
 
 ```bash
 nix develop --no-pure-eval
 prek install
-yarn install
-yarn build
+pnpm install
+pnpm build
 ```
 
-Without Nix, work in the app's folder inside a Frappe v16 bench (`apps/ui_text_editor`) with Node 24 and yarn, and run `yarn install` and `yarn build` there.
+Without Nix, work in the app's folder inside a Frappe v16 bench (`apps/ui_text_editor`) with Node 24 and pnpm, and run `pnpm install` and `pnpm build` there.
 
 ## Commands
 
 | Command                            | What it does                                                                                                                                     |
 | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `yarn build`                       | Builds the bundle, then registers it in the bench's `sites/assets/assets.json` (`scripts/vite-register.mjs`, which skips itself outside a bench) |
-| `yarn build:bundle`                | Builds the bundle only, without registering it                                                                                                   |
-| `yarn dev`                         | Builds and registers the bundle, then rebuilds on change under a fixed file name. Reload the desk to pick up a change                            |
-| `yarn typecheck`                   | Type-checks the code, including the Vue component through `vue-tsc`                                                                              |
-| `yarn lint`, `yarn lint:fix`       | Runs oxlint                                                                                                                                      |
-| `yarn format`, `yarn format:check` | Runs oxfmt                                                                                                                                       |
-| `yarn test`                        | Runs the unit tests: the CSS scoping and the image dialog                                                                                        |
-| `yarn check:scope`                 | Checks that no rule of the built stylesheet can match outside the editor. Run it after a build                                                   |
+| `pnpm build`                       | Builds the bundle, then registers it in the bench's `sites/assets/assets.json` (`scripts/vite-register.mjs`, which skips itself outside a bench) |
+| `pnpm build:bundle`                | Builds the bundle only, without registering it                                                                                                   |
+| `pnpm dev`                         | Builds and registers the bundle, then rebuilds on change under a fixed file name. Reload the desk to pick up a change                            |
+| `pnpm typecheck`                   | Type-checks the code, including the Vue component through `vue-tsc`                                                                              |
+| `pnpm lint`, `pnpm lint:fix`       | Runs oxlint                                                                                                                                      |
+| `pnpm format`, `pnpm format:check` | Runs oxfmt                                                                                                                                       |
+| `pnpm test`                        | Runs the unit tests: the CSS scoping and the image dialog                                                                                        |
+| `pnpm check:scope`                 | Checks that no rule of the built stylesheet can match outside the editor. Run it after a build                                                   |
 | `frappe-test --reuse-site`         | Runs the Python tests on the dev site, with coverage, the way CI runs them                                                                       |
 | `frappe-shots`                     | Rebuilds the demo site from `ui_text_editor/demo.py` and retakes the screenshots in `docs/screenshots/`                                          |
 
@@ -55,7 +55,7 @@ There are no browser tests of the editor in the repository. The screenshots that
 `.github/workflows/ci.yml` is managed by frappe-nix and runs the shared gates on every pull request, every push to `develop` and once a day. Each is a check named `ci / <gate>`:
 
 - `ci / lint`: the pre-commit hooks, run with prek.
-- `ci / typecheck`: `frappe-nix gate typecheck`. For this app that includes the scoping tests, a bundle build and `yarn check:scope` (the `ci:typecheck` script in `package.json`).
+- `ci / typecheck`: `frappe-nix gate typecheck`. For this app that includes the scoping tests, a bundle build and `pnpm check:scope` (the `ci:typecheck` script in `package.json`).
 - `ci / test`: the Python tests with coverage (`frappe-test`) and `ty`.
 - `ci / marketplace`: the registry checks of `marketplace/listing.toml`, `hooks.py` and the logo.
 

@@ -1,0 +1,4 @@
+# pnpm 12 runs a dependency's install script only when it is allowed here. vue-demi's postinstall
+# switches its entry points to the installed Vue 3, which the app needs at run time.
+allowBuilds:
+  vue-demi: true
