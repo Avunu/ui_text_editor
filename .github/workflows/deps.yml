@@ -21,7 +21,7 @@ jobs:
       pull-requests: write
       actions: write
       checks: read
-    uses: Avunu/frappe-nix/.github/workflows/app-deps.yml@54269581dfbef52c6b2d95e245ed0d2ea7820566 # v2.11.0
+    uses: Avunu/frappe-nix/.github/workflows/app-deps.yml@9e61c86c8d46c9f019e1e0095a7d85ae169ec0b4 # v2.11.1
     with:
       app: ui_text_editor
       integration-branch: develop
