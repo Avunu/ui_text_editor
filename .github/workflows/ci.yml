@@ -21,7 +21,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
-    uses: Avunu/frappe-nix/.github/workflows/app-lint.yml@54269581dfbef52c6b2d95e245ed0d2ea7820566 # v2.11.0
+    uses: Avunu/frappe-nix/.github/workflows/app-lint.yml@9e61c86c8d46c9f019e1e0095a7d85ae169ec0b4 # v2.11.1
     with:
       app: ui_text_editor
       integration-branch: develop
@@ -33,7 +33,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
-    uses: Avunu/frappe-nix/.github/workflows/app-typecheck.yml@54269581dfbef52c6b2d95e245ed0d2ea7820566 # v2.11.0
+    uses: Avunu/frappe-nix/.github/workflows/app-typecheck.yml@9e61c86c8d46c9f019e1e0095a7d85ae169ec0b4 # v2.11.1
     with:
       app: ui_text_editor
       integration-branch: develop
@@ -46,7 +46,7 @@ jobs:
       contents: read
       pull-requests: write
       id-token: write # app-test's push to a niks3 binary cache (S15); its test job asks for it
-    uses: Avunu/frappe-nix/.github/workflows/app-test.yml@54269581dfbef52c6b2d95e245ed0d2ea7820566 # v2.11.0
+    uses: Avunu/frappe-nix/.github/workflows/app-test.yml@9e61c86c8d46c9f019e1e0095a7d85ae169ec0b4 # v2.11.1
     with:
       app: ui_text_editor
       integration-branch: develop
@@ -64,7 +64,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
-    uses: Avunu/frappe-nix/.github/workflows/app-marketplace.yml@54269581dfbef52c6b2d95e245ed0d2ea7820566 # v2.11.0
+    uses: Avunu/frappe-nix/.github/workflows/app-marketplace.yml@9e61c86c8d46c9f019e1e0095a7d85ae169ec0b4 # v2.11.1
     with:
       app: ui_text_editor
       integration-branch: develop
