@@ -196,7 +196,7 @@ importers:
     dependencies:
       '@iconify-json/lucide':
         specifier: ^1
-        version: 1.2.168
+        version: 1.2.169
       frappe-ui:
         specifier: ^1.3
         version: 1.3.0(@vue/compiler-dom@3.5.47)(rolldown@1.5.1)(tailwindcss@3.4.19)(vite@8.4.5(@types/node@26.6.12)(jiti@1.21.7))(vue-router@5.7.6(@vue/compiler-sfc@3.5.47)(rolldown@1.5.1)(vite@8.4.5(@types/node@26.6.12)(jiti@1.21.7))(vue@3.5.48(typescript@7.0.2)))(vue@3.5.48(typescript@7.0.2))
@@ -340,8 +340,8 @@ packages:
     peerDependencies:
       vue: '>=3.3.0'
 
-  '@iconify-json/lucide@1.2.168':
-    resolution: {integrity: sha512-wxyPaFU/mjTz+3AKZN+bgXshr1bV/t+sHOz4F84NeKDB8w6zkVQPTTefnHuT08DaJL/xWbZGbXPjZ6jc8etIfA==}
+  '@iconify-json/lucide@1.2.169':
+    resolution: {integrity: sha512-GnhLzCgHttslo1V6BpHHDVh12jlEoG0xkpSxrCjMU4k3iJBBeWrOudNNgc6xmfDZ3NDc8LSy2kOrsGmwNgI9TQ==}
 
   '@iconify/types@2.0.0':
     resolution: {integrity: sha512-+wluvCrRhXrhyOmRDJ3q8mux9JkKy5SJ/v8ol2tu4FVjyYvtEzkc/3pK15ET6RKg4b4w4BmTk1+gsCUhf21Ykg==}
@@ -2316,7 +2316,7 @@ snapshots:
       '@floating-ui/utils': 0.2.12
       vue: 3.5.48(typescript@7.0.2)
 
-  '@iconify-json/lucide@1.2.168':
+  '@iconify-json/lucide@1.2.169':
     dependencies:
       '@iconify/types': 2.0.0
 
