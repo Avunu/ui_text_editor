@@ -69,6 +69,8 @@ The managed files, the gates and the policies are described once for every app i
 
 `develop` follows Frappe's `develop` (17) and makes no releases. `version-16-hotfix` is the Frappe 16 line, and a merged pull request on either branch is [carried to the other](https://docs.avunu.net/frappe-nix/docs/app-standards/ports/).
 
+Send a change to `develop`, unless it only applies to Frappe 16. Fixes, features and documentation are carried over once they merge; dependency and CI changes are not. A breaking change stays on `develop`. Add the `no-port` label before merging to keep a change on one branch.
+
 `release.yml` runs release-please on `version-16-hotfix`. Merging its release pull request tags the version, writes `CHANGELOG.md`, bumps `package.json` and `ui_text_editor/__init__.py`, and fast-forwards the `version-16` branch that `bench get-app --branch version-16` installs from. `fix:` commits make a patch release and `feat:` commits a minor one. The major version follows the Frappe major and is never bumped by a commit.
 
 ## Conventions
