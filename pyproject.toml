@@ -12,7 +12,7 @@ requires = ["flit_core >=3.4,<4"]
 build-backend = "flit_core.buildapi"
 
 [tool.bench.frappe-dependencies]
-frappe = ">=16.0.0,<17.0.0"
+frappe = ">=17.0.0-dev,<18.0.0"
 
 # These dependencies are only installed when developer mode is enabled
 [tool.bench.dev-dependencies]
@@ -34,13 +34,24 @@ docstring-code-format = true
 
 [tool.frappe-nix]
 schema = 1
-profile = "github:Avunu/frappe-standards-profile/main"
-frappe-major = 16
+profile = "github:Avunu/frappe-standards-profile/release"
+frappe-major = 17
+frappe-branch = "develop"
+maintenance-branches = ["version-16-hotfix"]
 # Nightly runs these after `bench build`, with the site up: the built and registered desk
 # bundle is checked there, and a missing one fails rather than skips.
 nightly-suites = [
 	"UI_TEXT_EDITOR_REQUIRE_BUNDLE=1 frappe-test --reuse-site --keep-up --module ui_text_editor.tests.test_hooks",
 ]
+
+[tool.frappe-nix.releases]
+enable = false
+
+# Merged pull requests are carried to the Frappe 16 line, which has the releases.
+[tool.frappe-nix.ports]
+enable = true
+to = ["version-16-hotfix"]
+breaking = false
 
 # The desk bundle: Vue SFCs built by the root vite.config.ts, checked by vue-tsc through
 # the TS 5 alias (TS 7's tsc can't check .vue imports), so it keeps its own tsconfig.json.
