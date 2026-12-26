@@ -11,7 +11,7 @@ For license information, please see license.txt-->
 
 Rich text editor from frappe-ui for every Text Editor field in the Frappe desk
 
-[![CI](https://github.com/Avunu/ui_text_editor/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/Avunu/ui_text_editor/actions/workflows/ci.yml)
+[![CI](https://github.com/Avunu/ui_text_editor/actions/workflows/ci.yml/badge.svg?branch=version-16-hotfix)](https://github.com/Avunu/ui_text_editor/actions/workflows/ci.yml)
 [![Latest release](https://img.shields.io/github/v/release/Avunu/ui_text_editor)](https://github.com/Avunu/ui_text_editor/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](license.txt)
 [![Frappe v16](https://img.shields.io/badge/Frappe-v16-blue)](https://github.com/frappe/frappe/tree/version-16)
@@ -63,8 +63,6 @@ bench --site <site> install-app ui_text_editor
 ```
 
 <!-- frappe-nix:end installation -->
-
-Until the first release creates the `version-16` branch, install from `develop` instead: `bench get-app https://github.com/Avunu/ui_text_editor --branch develop`.
 
 `bench get-app` builds the app's assets. If you install from a checkout without building, run `bench build --app ui_text_editor` before reloading the desk.
 
