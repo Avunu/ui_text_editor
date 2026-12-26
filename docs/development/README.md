@@ -3,7 +3,7 @@ title: Develop Rich Text Editor for Desk
 description: The dev shell, the build and its commands, the tests, CI, the release flow, and how to check these docs.
 nav_title: Development
 order: 9
-updated: 2026-11-06
+updated: 2026-12-26
 ---
 
 This page is for people changing the app. [How it works](architecture.md) explains the code: the control, the value conversion and the CSS scoping.
@@ -52,7 +52,7 @@ There are no browser tests of the editor in the repository. The screenshots that
 
 ## Continuous integration
 
-`.github/workflows/ci.yml` is managed by frappe-nix and runs the shared gates on every pull request, every push to `develop` and once a day. Each is a check named `ci / <gate>`:
+`.github/workflows/ci.yml` is managed by frappe-nix and runs the shared gates on every pull request, every push to `develop` or `version-16-hotfix` and once a day. Each is a check named `ci / <gate>`:
 
 - `ci / lint`: the pre-commit hooks, run with prek.
 - `ci / typecheck`: `frappe-nix gate typecheck`. For this app that includes the scoping tests, a bundle build and `pnpm check:scope` (the `ci:typecheck` script in `package.json`).
@@ -67,7 +67,9 @@ The managed files, the gates and the policies are described once for every app i
 
 ## Releases
 
-`release.yml` runs release-please on `develop`. Merging its release pull request tags the version, writes `CHANGELOG.md`, bumps `package.json` and `ui_text_editor/__init__.py`, and fast-forwards the `version-16` branch that `bench get-app --branch version-16` installs from. `fix:` commits make a patch release and `feat:` commits a minor one. The major version follows the Frappe major and is never bumped by a commit.
+`develop` follows Frappe's `develop` (17) and makes no releases. `version-16-hotfix` is the Frappe 16 line, and a merged pull request on either branch is [carried to the other](https://docs.avunu.net/frappe-nix/docs/app-standards/ports/).
+
+`release.yml` runs release-please on `version-16-hotfix`. Merging its release pull request tags the version, writes `CHANGELOG.md`, bumps `package.json` and `ui_text_editor/__init__.py`, and fast-forwards the `version-16` branch that `bench get-app --branch version-16` installs from. `fix:` commits make a patch release and `feat:` commits a minor one. The major version follows the Frappe major and is never bumped by a commit.
 
 ## Conventions
 

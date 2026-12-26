@@ -3,7 +3,7 @@ title: Install and upgrade
 description: Install Rich Text Editor for Desk on a Frappe v16 bench, build its bundle, upgrade it, and remove it again.
 nav_title: Install
 order: 1
-updated: 2026-10-26
+updated: 2026-12-26
 ---
 
 Rich Text Editor for Desk installs like any Frappe app. The one thing specific to it is the build: the editor is a Vite bundle that `bench build` has to produce before the desk can load it.
@@ -20,13 +20,6 @@ Run these from the bench directory. `<SITE_NAME>` is your site, for example `sit
 
 ```bash
 bench get-app https://github.com/Avunu/ui_text_editor --branch version-16
-bench --site <SITE_NAME> install-app ui_text_editor
-```
-
-The `version-16` branch is created by the first release. Until then, install from `develop`:
-
-```bash
-bench get-app https://github.com/Avunu/ui_text_editor --branch develop
 bench --site <SITE_NAME> install-app ui_text_editor
 ```
 
