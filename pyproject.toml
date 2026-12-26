@@ -38,9 +38,6 @@ profile = "github:Avunu/frappe-standards-profile/release"
 frappe-major = 17
 frappe-branch = "develop"
 maintenance-branches = ["version-16-hotfix"]
-# frappe-nix manages the port skill, and its copyright hook would put a header above the skill's
-# front matter. Goes once frappe-nix leaves the file out itself.
-generated = [".claude/skills/**"]
 # Nightly runs these after `bench build`, with the site up: the built and registered desk
 # bundle is checked there, and a missing one fails rather than skips.
 nightly-suites = [
