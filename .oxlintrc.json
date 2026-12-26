@@ -34,7 +34,8 @@
 		".venv/**",
 		"nix/**",
 		"docs-site/**",
-		"types/doctypes.d.ts"
+		"types/doctypes.d.ts",
+		".claude/skills/**"
 	],
 	"overrides": [
 		{

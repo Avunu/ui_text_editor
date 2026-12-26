@@ -34,13 +34,22 @@ docstring-code-format = true
 
 [tool.frappe-nix]
 schema = 1
-profile = "github:Avunu/frappe-standards-profile/main"
+profile = "github:Avunu/frappe-standards-profile/release"
 frappe-major = 16
+integration-branch = "version-16-hotfix"
+# frappe-nix manages the port skill, and its copyright hook would put a header above the skill's
+# front matter. Goes once frappe-nix leaves the file out itself.
+generated = [".claude/skills/**"]
 # Nightly runs these after `bench build`, with the site up: the built and registered desk
 # bundle is checked there, and a missing one fails rather than skips.
 nightly-suites = [
 	"UI_TEXT_EDITOR_REQUIRE_BUNDLE=1 frappe-test --reuse-site --keep-up --module ui_text_editor.tests.test_hooks",
 ]
+
+# Merged pull requests are carried to develop, the Frappe 17 line.
+[tool.frappe-nix.ports]
+enable = true
+to = ["develop"]
 
 # The desk bundle: Vue SFCs built by the root vite.config.ts, checked by vue-tsc through
 # the TS 5 alias (TS 7's tsc can't check .vue imports), so it keeps its own tsconfig.json.
