@@ -193,11 +193,11 @@
         "uv2nix": "uv2nix"
       },
       "locked": {
-        "lastModified": 1798279153,
-        "narHash": "sha256-udmL3pQzPNgIM0Ki48N8EGrsCi5khGxCPDY3jQyZRno=",
+        "lastModified": 1798488527,
+        "narHash": "sha256-gMS1L8qNCZlw8IJgp08m1vtHYfy6sMFAixrjXpYsfxs=",
         "owner": "Avunu",
         "repo": "frappe-nix",
-        "rev": "d355e5b06eac6589787d2b9d571e602dbc440edb",
+        "rev": "892142faa75d2267491c2d5380b0914e1977c482",
         "type": "github"
       },
       "original": {
@@ -526,11 +526,11 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1797460341,
-        "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
+        "lastModified": 1797333387,
+        "narHash": "sha256-9v7b6pvlx1WyNgmmyRbquy/NZUev21epOQBK3x6jFUM=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+        "rev": "0e38b80e89954d74990f056730ca713b6d95cdd6",
         "type": "github"
       },
       "original": {
