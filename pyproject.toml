@@ -1,6 +1,6 @@
 [project]
 name = "ui_text_editor"
-authors = [{ name = "Avunu LLC", email = "mail@avu.nu" }]
+authors = [{ name = "Avunu LLC", email = "mail@avunu.net" }]
 description = "Rich text editor from frappe-ui for every Text Editor field in the Frappe desk"
 requires-python = ">=3.14"
 readme = "README.md"

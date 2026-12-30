@@ -91,7 +91,7 @@ The full list, and fixes for common problems, are in [docs/troubleshooting.md](d
 
 - Documentation: [docs.avunu.net/ui-text-editor/](https://docs.avunu.net/ui-text-editor/)
 - Bug reports and questions: [GitHub issues](https://github.com/Avunu/ui_text_editor/issues)
-- E-mail: <mail@avu.nu>
+- E-mail: <mail@avunu.net>
 
 <!-- frappe-nix:end support -->
 
