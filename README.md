@@ -40,6 +40,7 @@ Full documentation: [docs.avunu.net/ui-text-editor/docs/](https://docs.avunu.net
 - Selecting text shows a small formatting menu; being inside a table shows row, column, merge and cell colour controls. See [docs/tables.md](docs/tables.md).
 - Images through Frappe's file dialog: the toolbar's button opens it to pick from your device, the file library or a link, and a pasted or dropped image opens it with that file ready to upload. New files are uploaded as public files, so they also load in e-mails and web pages. In a saved document they are attached to it; in a new one they are uploaded without an attachment. See [docs/images.md](docs/images.md).
 - Values are saved the way Quill saved them, so print formats, e-mails and read-only views keep working. See [docs/saved-values.md](docs/saved-values.md).
+- Merge tags: in an Email Template, a Notification and any field an app declares, pick a field of the document and it is written as Jinja. See [docs/merge-tags.md](docs/merge-tags.md).
 - Light and dark theme, following the desk.
 - A compact editor without the toolbar in grid rows, and `max_height` support.
 
@@ -68,7 +69,7 @@ bench --site <site> install-app ui_text_editor
 
 ## Configuration
 
-There is nothing to configure. Once the app is installed and its assets are built, every **Text Editor** field in the desk uses the new editor. A field's **Placeholder**, **Read Only** and **Max Height** properties work as they do with Quill, and image uploads follow the site's file settings. See [docs/configuration.md](docs/configuration.md).
+There is nothing to configure, unless you develop an app that adds its own [merge tags](docs/merge-tags.md). Once the app is installed and its assets are built, every **Text Editor** field in the desk uses the new editor. A field's **Placeholder**, **Read Only** and **Max Height** properties work as they do with Quill, and image uploads follow the site's file settings. See [docs/configuration.md](docs/configuration.md).
 
 ## How It Works
 

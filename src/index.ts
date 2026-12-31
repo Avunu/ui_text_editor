@@ -13,5 +13,7 @@
 // A re-export (of nothing) rather than a bare import: the module runs either way.
 export * from "./style.css";
 import { installTextEditorControl } from "./control";
+import { installNotificationPicker } from "./merge-tags/notification";
 
 installTextEditorControl();
+installNotificationPicker();

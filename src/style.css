@@ -21,3 +21,14 @@
 	left: 0;
 	z-index: 1200;
 }
+
+/* A merge tag in the text: one unit, told apart from what is typed around it. */
+.frappe-editor-root .merge-tag {
+	@apply rounded-4 bg-surface-blue-2 px-1 py-0.5 text-ink-blue-7;
+	cursor: default;
+	white-space: nowrap;
+}
+
+.frappe-editor-root .merge-tag.ProseMirror-selectednode {
+	outline: 2px solid var(--outline-gray-4);
+}
