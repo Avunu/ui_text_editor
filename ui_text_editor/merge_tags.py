@@ -43,6 +43,12 @@ FORMATTED_FIELDTYPES = {"Currency", "Date", "Datetime", "Duration", "Float", "Pe
 SKIPPED_FIELDTYPES = {*no_value_fields, "Attach Image", "Geolocation", "JSON", "Password", "Signature"}
 
 
+def _sources() -> dict[str, dict[str, dict[str, list[str]]]]:
+	"""The `merge_tag_sources` hooks of all apps. Frappe merges them, with every value as a list."""
+	hooks: Iterable[Any] | dict[str, Any] = frappe.get_hooks("merge_tag_sources")
+	return hooks if isinstance(hooks, dict) else {}
+
+
 def extend_bootinfo(bootinfo: dict[str, Any]) -> None:
 	"""Tell the desk which fields have merge tags, and the form fields each one's tags depend on."""
 	bootinfo["merge_tag_fields"] = {
@@ -113,9 +119,3 @@ def notification_tags(values: dict[str, Any]) -> list[MergeTag]:
 		*doctype_tags(values.get("document_type"), prefix="doc.", formatted=True),
 		{"value": "frappe.utils.formatdate(nowdate())", "label": _("Today"), "group": _("General")},
 	]
-
-
-def _sources() -> dict[str, dict[str, dict[str, list[str]]]]:
-	"""The `merge_tag_sources` hooks of all apps. Frappe merges them, with every value as a list."""
-	hooks: Iterable[Any] | dict[str, Any] = frappe.get_hooks("merge_tag_sources")
-	return hooks if isinstance(hooks, dict) else {}
