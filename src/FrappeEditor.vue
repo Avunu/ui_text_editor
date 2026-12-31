@@ -45,6 +45,9 @@ import {
 } from "frappe-ui/editor";
 import type { EditorEvents } from "@tiptap/core";
 import { FrappeImages, createEditFilter } from "./images";
+import { MergeTagNode } from "./merge-tags/extension";
+import { pickMergeTag } from "./merge-tags/picker";
+import type { MergeTagStore } from "./merge-tags/store";
 import { BUBBLE_MENU, TABLE_MENU, TOOLBAR } from "./toolbar";
 import { createImageDialog, type UploadTarget } from "./upload";
 
@@ -67,6 +70,8 @@ const props = withDefaults(
 		maxHeight?: string;
 		/** The document uploaded images attach to; asked when the file dialog opens. */
 		uploadTarget?: () => UploadTarget;
+		/** The tags a template field can merge. Without them the editor has no merge tags. */
+		mergeTags?: MergeTagStore;
 	}>(),
 	{
 		modelValue: "",
@@ -75,6 +80,7 @@ const props = withDefaults(
 		toolbar: true,
 		maxHeight: "",
 		uploadTarget: () => ({}),
+		mergeTags: undefined,
 	},
 );
 
@@ -92,6 +98,18 @@ const images = createImageDialog({
 	insert: (media) => editor.value?.editor?.chain().focus().setImage({ src: media.file_url }).run(),
 	focus: () => editor.value?.editor?.commands.focus(),
 });
+
+/** Pick a tag at the caret. `typed` asked for the picker, and comes back if none is picked. */
+function pickTag(typed: string) {
+	const tiptap = editor.value?.editor;
+	if (!tiptap || !props.mergeTags || !props.editable) return;
+	pickMergeTag({
+		store: props.mergeTags,
+		anchor: tiptap.view.coordsAtPos(tiptap.state.selection.from),
+		onPick: (value) => tiptap.chain().focus().insertMergeTag(value).run(),
+		onCancel: () => (typed ? tiptap.chain().focus().insertContent(typed).run() : tiptap.commands.focus()),
+	});
+}
 
 /**
  * What the editor can author. Rich text, tables and task lists, plus images
@@ -124,6 +142,7 @@ const extensions = markRaw([
 	}),
 	Heading.configure({ levels: [1, 2, 3, 4, 5, 6] }),
 	FrappeImages.configure({ dialog: images, target: () => props.uploadTarget() }),
+	...(props.mergeTags ? [MergeTagNode.configure({ store: props.mergeTags, pick: pickTag })] : []),
 ]);
 
 /**
