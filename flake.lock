@@ -193,11 +193,11 @@
         "uv2nix": "uv2nix"
       },
       "locked": {
-        "lastModified": 1798674106,
-        "narHash": "sha256-25HlD8sd4ft36XbnhEUR8a8mUEO76S7gGapT/029WMw=",
+        "lastModified": 1798731617,
+        "narHash": "sha256-9s8RQ2k7pPLObj9YnZzFWN1GgDND/NAJ4mxtn7/hFRo=",
         "owner": "Avunu",
         "repo": "frappe-nix",
-        "rev": "7bf37c47dfc241891c3fa15aae257d28ab49e22f",
+        "rev": "84078b1c735fce4af9d9badee68b03b07e275341",
         "type": "github"
       },
       "original": {
@@ -317,11 +317,11 @@
     "marketplace": {
       "flake": false,
       "locked": {
-        "lastModified": 1793743657,
-        "narHash": "sha256-gdN2/pu5lvfnjVmC8zE3wMbua1rwEUH7UcvLjc4RMkM=",
+        "lastModified": 1798062051,
+        "narHash": "sha256-0cf8RjJewZ036LXVzD60c5VikWQ+og43j+AqIpcWlsI=",
         "owner": "frappe",
         "repo": "marketplace",
-        "rev": "e4f5fad2a4a3f83170586785f3924f4ad49c8a8b",
+        "rev": "a1da6338ea122ab19fddabfa5d913ed05cdc5d58",
         "type": "github"
       },
       "original": {
@@ -543,11 +543,11 @@
     "pilot": {
       "flake": false,
       "locked": {
-        "lastModified": 1797417620,
-        "narHash": "sha256-AispvOSymLY8+3ZJlJf+zBQjBwTlnoD0LtYYmIbTuxQ=",
+        "lastModified": 1797959620,
+        "narHash": "sha256-6P4QL1RmIsiCbUo0W2+QCoeCsyvUo8rYd49BVu/6wTY=",
         "owner": "frappe",
         "repo": "pilot",
-        "rev": "649230898d8c9b00daf73c11ef4bff8111fe5fc3",
+        "rev": "02dcc7c274212b32068e3dc42465323d9d425724",
         "type": "github"
       },
       "original": {
