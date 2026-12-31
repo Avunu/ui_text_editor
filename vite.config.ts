@@ -16,7 +16,6 @@
 
 import { defineConfig, type Plugin } from "vite";
 import vue from "@vitejs/plugin-vue";
-import tailwindcss from "tailwindcss";
 import { createRequire } from "node:module";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -30,6 +29,10 @@ const __dirname = fileURLToPath(new URL(".", import.meta.url));
 // (`typescript5` alias).  Same compiler instance plugin-vue loads (CJS require).
 const require = createRequire(import.meta.url);
 require("vue/compiler-sfc").registerTS(() => require("typescript5"));
+
+// Tailwind is frappe-ui's peer dependency (tailwindcss >=3.4.2 <4), not a direct one of this app,
+// so resolve its PostCSS plugin from frappe-ui's own install, the same copy frappe-ui's preset comes from.
+const tailwindcss = createRequire(import.meta.resolve("frappe-ui"))("tailwindcss");
 
 const POPUP_SHIM = "\0frappe-editor:vue-popups";
 
