@@ -36,7 +36,7 @@ jobs:
       (github.event.action == 'closed' || startsWith(github.event.label.name, 'port ')))
     permissions:
       contents: read
-    uses: Avunu/frappe-nix/.github/workflows/app-port.yml@7bf37c47dfc241891c3fa15aae257d28ab49e22f # v3.6.0
+    uses: Avunu/frappe-nix/.github/workflows/app-port.yml@84078b1c735fce4af9d9badee68b03b07e275341 # v3.6.1
     with:
       pull-request: ${{ inputs.pull-request || github.event.pull_request.number || '' }}
       again: ${{ inputs.again || false }}
