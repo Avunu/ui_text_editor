@@ -12,11 +12,12 @@ export const TAG_ATTRIBUTE = "data-merge-tag";
 
 /**
  * What the picker writes: a dotted name, or a call with one quoted or no argument, as
- * `doc.get_formatted("total")`. Longer expressions, filters and statements stay text, to be edited.
+ * `doc.get_formatted("total")`. Longer expressions, filters and statements stay text, to be edited,
+ * and so does `{{- first_name -}}`: writing it back as a tag would drop its whitespace control.
  */
 const NAME = String.raw`[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*`;
 const CALL = String.raw`\((?:"[\w ]*"|'[\w ]*'|${NAME}(?:\(\))?)?\)`;
-const TAG = new RegExp(String.raw`\{\{-?\s*(${NAME}(?:${CALL})?)\s*-?\}\}`, "g");
+const TAG = new RegExp(String.raw`\{\{\s*(${NAME}(?:${CALL})?)\s*\}\}`, "g");
 
 export const toJinja = (value: string): string => `{{ ${value} }}`;
 

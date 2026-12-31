@@ -6,7 +6,7 @@ order: 10
 updated: 2026-11-06
 ---
 
-The app has no server-side behaviour. `hooks.py` adds one script and one stylesheet to every desk page, and everything else happens in the browser.
+`hooks.py` adds one script and one stylesheet to every desk page, and almost everything else happens in the browser. The only server code is `merge_tags.py`, which tells the desk which fields have merge tags and lists them.
 
 ## Where things live
 

@@ -35,7 +35,7 @@ merge_tag_sources = {
 }
 ```
 
-`depends_on` lists the form fields your source reads, and can be left out. The list is read again when one of them changes. Your method gets their current values, which may not be saved yet, and returns the tags:
+`depends_on` lists the form fields your source reads, and can be left out. When the picker opens, it reads the list again if one of them has changed. Your method gets their current values, which may not be saved yet, and returns the tags:
 
 ```python
 from frappe import _
