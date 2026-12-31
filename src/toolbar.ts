@@ -90,6 +90,14 @@ const Outdent: CommandMenuItem = {
 	isDisabled: (editor) => !LIST_ITEMS.some((item) => editor.can().liftListItem(item)),
 };
 
+/** Only in a field with merge tags (`merge-tags/store.ts`). */
+const MergeTagItem: CommandMenuItem = {
+	label: "Insert merge tag",
+	icon: "lucide-braces",
+	action: (editor) => editor.commands.pickMergeTag(),
+	isAvailable: hasNode("mergeTag"),
+};
+
 /**
  * frappe-ui's item, without "Gallery": galleries are turned off. Its command
  * opens Frappe's file dialog here (`images.ts`), not a native file picker.
@@ -134,6 +142,7 @@ export const TOOLBAR: MenuItem[] = [
 	InsertLink,
 	ImageItem,
 	InsertTable,
+	MergeTagItem,
 	Separator,
 	Undo,
 	Redo,
