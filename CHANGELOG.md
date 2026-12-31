@@ -1,5 +1,20 @@
 # Changelog
 
+## [16.2.0](https://github.com/Avunu/ui_text_editor/compare/v16.1.1...v16.2.0) (2026-12-31)
+
+
+### Features
+
+* insert merge tags in Email Templates and Notifications ([#265](https://github.com/Avunu/ui_text_editor/issues/265)) ([1ee1e54](https://github.com/Avunu/ui_text_editor/commit/1ee1e54983a63a03b0cac6f92474e7e15dae82de))
+* insert merge tags in Email Templates and Notifications ([#266](https://github.com/Avunu/ui_text_editor/issues/266)) ([1ee1e54](https://github.com/Avunu/ui_text_editor/commit/1ee1e54983a63a03b0cac6f92474e7e15dae82de))
+
+
+### Bug Fixes
+
+* **deps:** bump Avunu/site-docs/.github/workflows/check-docs.yml ([a1a590e](https://github.com/Avunu/ui_text_editor/commit/a1a590ec39158e1daad787179ca02dc26c874712))
+* **deps:** bump Avunu/site-docs/.github/workflows/check-docs.yml from 0.4.2 to 0.7.0 in the actions group ([#237](https://github.com/Avunu/ui_text_editor/issues/237)) ([a1a590e](https://github.com/Avunu/ui_text_editor/commit/a1a590ec39158e1daad787179ca02dc26c874712))
+* **deps:** bump vue-router from 5.7.6 to 5.7.7 in the production group ([#253](https://github.com/Avunu/ui_text_editor/issues/253)) ([cd9812f](https://github.com/Avunu/ui_text_editor/commit/cd9812ffd557ee781db7a5aea6a8a9f2fbebf6cf))
+
 ## [16.1.1](https://github.com/Avunu/ui_text_editor/compare/v16.1.0...v16.1.1) (2026-12-26)
 
 
