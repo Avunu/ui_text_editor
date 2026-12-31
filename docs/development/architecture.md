@@ -14,6 +14,7 @@ The app has no server-side behaviour. `hooks.py` adds one script and one stylesh
 ui_text_editor/
   hooks.py              app_include_js and app_include_css: the desk bundle
   demo.py               the demo Note for frappe-demo and the screenshots
+  merge_tags.py         the merge tags of template fields, from the apps' hooks
   tests/                Python smoke tests of the hooks, the bundle names and the demo
   public/dist/          the build output (generated, not committed)
 src/
@@ -24,6 +25,7 @@ src/
   html.ts               conversion between the stored value and the editor's HTML
   upload.ts             the one file dialog (frappe.ui.FileUploader) images go through
   images.ts             the editor commands and plugin that lead to it
+  merge-tags/           the merge tags: Jinja conversion, the editor's node, the picker
   scope.ts              the scope class and the portal host for pop-ups
   popups.ts             createApp for frappe-ui's own pop-up apps
   style.css             Tailwind layers and the few rules of the app's own
