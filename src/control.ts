@@ -13,6 +13,8 @@
 import { createApp, h, reactive, type App } from "vue";
 import FrappeEditor from "./FrappeEditor.vue";
 import { fromFrappe, toFrappe } from "./html";
+import { elementsToTags, tagsToElements } from "./merge-tags/jinja";
+import { mergeTagStore, type MergeTagStore } from "./merge-tags/store";
 import { PORTAL_TARGET_KEY, SCOPE_CLASS, portalHost } from "./scope";
 import { uploadTarget } from "./upload";
 
@@ -37,6 +39,8 @@ export function installTextEditorControl(): void {
 		declare editor_app?: App;
 		declare editor_root?: HTMLElement;
 		declare editor_state?: EditorState;
+		/** The merge tags of a template field; none on any other. */
+		declare merge_tags?: MergeTagStore;
 		declare editor_vm?: { focus(): void } | null;
 		/** The value Frappe should see: the model's, until the user edits. */
 		declare current: string;
@@ -51,8 +55,15 @@ export function installTextEditorControl(): void {
 			if (this.editor_app) return;
 
 			this.current = this.value || "";
+			this.merge_tags = mergeTagStore({
+				doctype: this.df.parent || this.doctype || "",
+				fieldname: this.df.fieldname,
+				doc: () => this.frm?.doc ?? this.doc,
+			});
+			// For the names of the tags the value has.
+			if (this.current.includes("{{")) this.merge_tags?.load();
 			const state = reactive<EditorState>({
-				content: fromFrappe(this.current),
+				content: this.to_editor(this.current),
 				placeholder: __(this.df.placeholder || ""),
 				editable: this.is_editable(),
 				// A grid row has no room for the toolbar.
@@ -74,6 +85,7 @@ export function installTextEditorControl(): void {
 						editable: state.editable,
 						toolbar: state.toolbar,
 						maxHeight: state.maxHeight,
+						mergeTags: this.merge_tags,
 						uploadTarget: () => uploadTarget(this.frm, this.df.fieldname),
 						onChange: (html: string, isEmpty: boolean) => this.on_editor_change(html, isEmpty),
 						onBlur: () => this.commit(),
@@ -81,6 +93,11 @@ export function installTextEditorControl(): void {
 			});
 			this.editor_app.provide(PORTAL_TARGET_KEY, portalHost);
 			this.editor_app.mount(this.editor_root);
+		}
+
+		to_editor(value: string): string {
+			const html = fromFrappe(value);
+			return this.merge_tags ? tagsToElements(html) : html;
 		}
 
 		is_editable(): boolean {
@@ -97,7 +114,7 @@ export function installTextEditorControl(): void {
 			// Keep the editor's input in step with what it holds, so a later
 			// outside change is never mistaken for "no change".
 			this.editor_state.content = html;
-			this.current = toFrappe(html, isEmpty);
+			this.current = toFrappe(elementsToTags(html), isEmpty);
 
 			clearTimeout(this.commit_timer);
 			this.commit_timer = setTimeout(() => this.commit(), COMMIT_DELAY);
@@ -124,7 +141,8 @@ export function installTextEditorControl(): void {
 			if (value === this.current) return;
 
 			this.current = value;
-			this.editor_state.content = fromFrappe(value);
+			if (value.includes("{{")) this.merge_tags?.load();
+			this.editor_state.content = this.to_editor(value);
 		}
 
 		get_input_value() {

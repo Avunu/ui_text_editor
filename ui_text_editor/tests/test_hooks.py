@@ -3,7 +3,7 @@
 
 """Smoke tests: the app's hooks load, and the desk bundle they name resolves.
 
-The app has no Python behaviour of its own. What can break on the server side
+Beside the merge tags (test_merge_tags.py), what can break on the server side
 is the contract between `hooks.py`, the Vite build (`vite.config.ts`) and the
 bench's `sites/assets/assets.json`, which `scripts/vite-register.mjs` fills in.
 """

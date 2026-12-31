@@ -21,3 +21,21 @@ add_to_apps_screen = [
 ]
 app_include_js = "ui_text_editor.bundle.js"
 app_include_css = "ui_text_editor.bundle.css"
+extend_bootinfo = "ui_text_editor.merge_tags.extend_bootinfo"
+
+# Where the merge tags of a template field come from (ui_text_editor/merge_tags.py). Any app may add
+# its own: {doctype: {fieldname: {"method": source, "depends_on": [fieldnames the source reads]}}}
+merge_tag_sources = {
+	"Email Template": {
+		"response": {
+			"method": "ui_text_editor.merge_tags.email_template_tags",
+			"depends_on": ["reference_doctype"],
+		},
+	},
+	"Notification": {
+		"message": {
+			"method": "ui_text_editor.merge_tags.notification_tags",
+			"depends_on": ["document_type"],
+		},
+	},
+}
