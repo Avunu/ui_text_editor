@@ -15,7 +15,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
-    uses: Avunu/frappe-nix/.github/workflows/app-pr-policy.yml@7bf37c47dfc241891c3fa15aae257d28ab49e22f # v3.6.0
+    uses: Avunu/frappe-nix/.github/workflows/app-pr-policy.yml@84078b1c735fce4af9d9badee68b03b07e275341 # v3.6.1
     with:
       app: ui_text_editor
       integration-branch: develop
