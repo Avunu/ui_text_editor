@@ -28,6 +28,10 @@ Insert a table of the size you pick, then add and remove rows and columns, merge
 
 Pick an image from your device, the library or a link in Frappe's file dialog, or paste or drop one to open the dialog with it. A new file is uploaded as a public file, so it also loads in emails and on web pages. In a saved document the file is attached to that document. See [Images](images.md).
 
+### Merge tags
+
+In a template field, such as an Email Template's response, **Insert merge tag** or typing `{{` lists the fields that can be filled in. Apps can add their own. See [Merge tags](merge-tags.md).
+
 ### Values that stay compatible with Quill
 
 The editor reads the values Quill saved and saves new ones the way Quill did, so print formats, emails and read-only views keep working. See [Existing content and saved values](saved-values.md).

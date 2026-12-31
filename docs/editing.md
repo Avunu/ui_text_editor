@@ -31,6 +31,7 @@ The toolbar sits above the text. Its buttons show icons; hover over one to see i
 | **Link**                                          | Adds or edits a link on the selected text. See [Links](#links).                                                |
 | **Image**                                         | Opens Frappe's file dialog, to pick an image from your device, the library or a link. See [Images](images.md). |
 | **Table**                                         | Opens a grid to choose the size of a new table. See [Tables](tables.md).                                       |
+| **Insert merge tag**                              | In a template field only: lists the fields to fill in. See [Merge tags](merge-tags.md).                        |
 | **Undo**, **Redo**                                | Undo or redo your last change. They are greyed out when there is nothing to undo or redo.                      |
 
 A highlighted button means the format is on where the cursor is.
