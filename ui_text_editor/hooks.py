@@ -5,7 +5,7 @@ app_name = "ui_text_editor"
 app_title = "Rich Text Editor for Desk"
 app_publisher = "Avunu LLC"
 app_description = "Rich text editor from frappe-ui for every Text Editor field in the Frappe desk"
-app_email = "mail@avu.nu"
+app_email = "mail@avunu.net"
 app_license = "MIT"
 
 # Frappe's About dialog takes the logo from here. not_listed keeps the app off the apps screen.
