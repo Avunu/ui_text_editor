@@ -879,7 +879,7 @@ provides-extras = ["dev"]
 [[package]]
 name = "frappe-runtime"
 version = "0.1.0"
-source = { git = "https://github.com/Avunu/frappe-nix?subdirectory=runtime#7bf37c47dfc241891c3fa15aae257d28ab49e22f" }
+source = { git = "https://github.com/Avunu/frappe-nix?subdirectory=runtime#09e8062edfdc11fe9767e3c80d16585cb5a83415" }
 dependencies = [
     { name = "a2wsgi" },
     { name = "httpx" },
