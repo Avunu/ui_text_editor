@@ -1,5 +1,15 @@
 # Changelog
 
+## [16.2.1](https://github.com/Avunu/ui_text_editor/compare/v16.2.0...v16.2.1) (2027-01-02)
+
+
+### Bug Fixes
+
+* **deps:** bump @iconify-json/lucide ([68faa40](https://github.com/Avunu/ui_text_editor/commit/68faa4055cd5b8e6a5e4498a7b1075c1eeed1901))
+* **deps:** bump @iconify-json/lucide from 1.2.169 to 1.2.170 in the production group ([#275](https://github.com/Avunu/ui_text_editor/issues/275)) ([68faa40](https://github.com/Avunu/ui_text_editor/commit/68faa4055cd5b8e6a5e4498a7b1075c1eeed1901))
+* **deps:** bump Avunu/site-docs/.github/workflows/check-docs.yml ([2c4ce6b](https://github.com/Avunu/ui_text_editor/commit/2c4ce6bbb13e8898ceade39ad76cbf8c0e831932))
+* **deps:** bump Avunu/site-docs/.github/workflows/check-docs.yml from 0.7.0 to 0.8.0 in the actions group ([#274](https://github.com/Avunu/ui_text_editor/issues/274)) ([2c4ce6b](https://github.com/Avunu/ui_text_editor/commit/2c4ce6bbb13e8898ceade39ad76cbf8c0e831932))
+
 ## [16.2.0](https://github.com/Avunu/ui_text_editor/compare/v16.1.1...v16.2.0) (2026-12-31)
 
 
